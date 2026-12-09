@@ -43,32 +43,32 @@ The goal is to turn a vague prompt into numbers that drive every later decision.
 
 ### A1. Requirements engineering
 
-- [ ] A1.1 Functional vs non-functional requirements; scoping to 3 to 5 core use cases
-- [ ] A1.2 Quality attributes: availability, reliability, scalability, latency, throughput, durability, consistency, security, cost, operability
-- [ ] A1.3 Read/write ratio, access patterns, data shape, data growth
-- [ ] A1.4 Users, regions, peak vs average traffic, burst factor
-- [ ] A1.5 Explicit non-goals and assumptions
+- [x] A1.1 Functional vs non-functional requirements; scoping to 3 to 5 core use cases
+- [x] A1.2 Quality attributes: availability, reliability, scalability, latency, throughput, durability, consistency, security, cost, operability
+- [x] A1.3 Read/write ratio, access patterns, data shape, data growth
+- [x] A1.4 Users, regions, peak vs average traffic, burst factor
+- [x] A1.5 Explicit non-goals and assumptions
 
 ### A2. Core trade-off vocabulary
 
-- [ ] A2.1 Performance vs scalability
-- [ ] A2.2 Latency vs throughput; percentiles (p50, p95, p99, p99.9) and tail latency
-- [ ] A2.3 Availability vs consistency
-- [ ] A2.4 Vertical vs horizontal scaling
-- [ ] A2.5 Stateless vs stateful services
-- [ ] A2.6 Push vs pull; sync vs async; batch vs stream
-- [ ] A2.7 Build vs buy; managed vs self-hosted
+- [x] A2.1 Performance vs scalability
+- [x] A2.2 Latency vs throughput; percentiles (p50, p95, p99, p99.9) and tail latency
+- [x] A2.3 Availability vs consistency
+- [x] A2.4 Vertical vs horizontal scaling
+- [x] A2.5 Stateless vs stateful services
+- [x] A2.6 Push vs pull; sync vs async; batch vs stream
+- [x] A2.7 Build vs buy; managed vs self-hosted
 
 ### A3. Back-of-the-envelope estimation
 
-- [ ] A3.1 Powers of two; bytes for common types; data size units
-- [ ] A3.2 Latency numbers every programmer should know (L1, RAM, SSD, disk seek, same-DC round trip, cross-region round trip)
-- [ ] A3.3 QPS from DAU: average, peak, seconds per day (about 86,400, round to 100,000)
-- [ ] A3.4 Storage over 1, 3 and 5 years including replication factor and indexes
-- [ ] A3.5 Bandwidth: ingress and egress
-- [ ] A3.6 Memory for cache sizing (80/20 rule)
-- [ ] A3.7 Server count from per-node capacity; connection count limits
-- [ ] A3.8 Availability math: nines to downtime per year; components in series vs in parallel
+- [x] A3.1 Powers of two; bytes for common types; data size units
+- [x] A3.2 Latency numbers every programmer should know (L1, RAM, SSD, disk seek, same-DC round trip, cross-region round trip)
+- [x] A3.3 QPS from DAU: average, peak, seconds per day (about 86,400, round to 100,000)
+- [x] A3.4 Storage over 1, 3 and 5 years including replication factor and indexes
+- [x] A3.5 Bandwidth: ingress and egress
+- [x] A3.6 Memory for cache sizing (80/20 rule)
+- [x] A3.7 Server count from per-node capacity; connection count limits
+- [x] A3.8 Availability math: nines to downtime per year; components in series vs in parallel
 
 ---
 
