@@ -24,6 +24,7 @@
 09. [Common Pitfalls](#9-common-pitfalls)
 10. [Interview Cheat Sheet](#10-interview-cheat-sheet)
 11. [Glossary](#11-glossary)
+12. [Appendix: What It Means to Lock a Row](#12-appendix-what-it-means-to-lock-a-row)
 
 ---
 
@@ -152,7 +153,8 @@ Duplicates aren't rare. They come from normal behavior in distributed systems:
 | Server generates the order ID                    | Each retry gets a **new** ID, so duplicates look like different orders and nothing can detect them.                         |
 
 **Key insight:** a `WHERE` clause or a row lock can protect a row that **exists**.  
-It **cannot** protect a row that doesn't exist yet. Creation needs a different tool: a **uniqueness guarantee**.
+It **cannot** protect a row that doesn't exist yet. Creation needs a different tool: a **uniqueness guarantee**.  
+See [section 12](#12-appendix-what-it-means-to-lock-a-row) for what locking a row means and why it only covers existing rows.
 
 ---
 
@@ -731,10 +733,15 @@ sequenceDiagram
 > "An in-process lock only works inside one JVM. A plain transaction doesn't help either, because there's no row to lock yet."
 
 **Give the solution:**
-> "I'd make the API idempotent. The client sends a stable `orderId` as an idempotency key. The database enforces uniqueness with a primary key, and I use `INSERT ... ON CONFLICT DO NOTHING`. If 0 rows are inserted, I return the existing order. If there are side effects, I insert a `PENDING` row first so only the winner performs them, and I pass the same key to the payment provider. If the winner crashes, a conditional `UPDATE` with a lease timeout lets another instance take over."
+> "I'd make the API idempotent. The client sends a stable `orderId` as an idempotency key.  
+> The database enforces uniqueness with a primary key, and I use `INSERT ... ON CONFLICT DO NOTHING`.  
+> If 0 rows are inserted, I return the existing order. If there are side effects, I insert a `PENDING` row first so only the winner performs them, and I pass the same key to the payment provider.  
+> If the winner crashes, a conditional `UPDATE` with a lease timeout lets another instance take over."
 
 **Extend to the full system:**
-> "To publish events atomically with the order, I'd use the transactional outbox. Across services I'd use a Saga with compensating actions, which gives eventual consistency. All consumers are idempotent because delivery is at-least-once."
+> "To publish events atomically with the order, I'd use the transactional outbox.  
+> Across services I'd use a Saga with compensating actions, which gives eventual consistency.  
+> All consumers are idempotent because delivery is at-least-once."
 
 **On distributed locks:**
 > "A Redis lock can reduce duplicate work, but it isn't a correctness guarantee because of expiry and GC pauses. The database constraint stays as the safety net."
@@ -761,5 +768,88 @@ sequenceDiagram
 | Idempotent consumer     | A message handler that safely ignores duplicate deliveries.                                 |
 | At-least-once delivery  | A message may be delivered more than once, but never lost.                                  |
 | Eventual consistency    | All services reach the same state over time, not instantly.                                 |
+
+---
+
+## 12. Appendix: What It Means to Lock a Row
+
+**Locking a row** means a transaction tells the database: "this row in `orders` is mine until I commit or roll back."  
+While it holds the lock, any other transaction that tries to write that row, or lock it too, must **wait**.  
+That waiting turns two concurrent requests into one-after-the-other.
+
+The lock lives **in the shared database**, not in a JVM, so it works across all instances.  
+That's the difference from `synchronized` / `ReentrantLock` in [section 3](#3-why-the-obvious-fixes-fail).
+
+### 12.1 Locking a row on purpose: `SELECT ... FOR UPDATE`
+
+A plain `SELECT` only reads. Adding `FOR UPDATE` also puts an exclusive lock on every row it returns ([5.6.1](#561-select--for-update)).
+
+```sql
+BEGIN;
+SELECT * FROM orders WHERE order_id = 101 FOR UPDATE;   -- row 101 is now locked
+-- read, decide, update
+COMMIT;                                                 -- lock released
+```
+
+```mermaid
+sequenceDiagram
+    participant A as Instance A
+    participant DB as Database
+    participant B as Instance B
+
+    A->>DB: SELECT order 101 FOR UPDATE
+    DB-->>A: row 101 (locked by A)
+    B->>DB: SELECT order 101 FOR UPDATE
+    Note over B,DB: B waits for A's lock
+    A->>DB: UPDATE status, COMMIT
+    Note over DB: Lock released
+    DB-->>B: row 101 with A's committed change
+```
+
+| Time | Instance A                                       | Instance B                                 |
+| ---- | ------------------------------------------------ | ------------------------------------------ |
+| t1   | `SELECT ... FOR UPDATE` → gets row 101, locks it |                                            |
+| t2   |                                                  | `SELECT ... FOR UPDATE` on 101 → **waits** |
+| t3   | Updates status, `COMMIT` → lock released         |                                            |
+| t4   |                                                  | Wakes up and sees A's committed change     |
+
+Instance B never acts on a stale read, so the check-then-act race disappears **for this row**.
+
+### 12.2 Locking that happens anyway: the conditional `UPDATE`
+
+Every `UPDATE` locks the rows it changes, even without `FOR UPDATE`.  
+This is what makes the lease takeover in [5.4](#54-solution-3-lease-takeover-with-a-conditional-update-compare-and-set) safe.
+
+When two instances run the same conditional `UPDATE ... WHERE status = 'PENDING' AND locked_at < ...` at the same moment:
+
+1. The first one locks the row, finds the `WHERE` true, and updates it → **1 row**.
+2. The second one waits for the lock. When it gets the row, it re-checks the `WHERE` against the **new** values, finds it false → **0 rows**.
+
+The "1 row → you own it, 0 rows → someone else does" result is the row lock at work.
+
+### 12.3 Why a row lock can't stop the duplicate order
+
+In the race from [2.4](#24-the-race-step-by-step), both instances run `SELECT order 101` and get **not found**.  
+There is no row, so `FOR UPDATE` has **nothing to lock**. Both carry on and both `INSERT`.
+
+| Operation                           | Row exists? | Can a row lock protect it? |
+| ----------------------------------- | ----------- | -------------------------- |
+| Change status of an existing order  | Yes         | Yes                        |
+| Take over an expired lease          | Yes         | Yes                        |
+| Create a new order (find-or-create) | No          | **No**                     |
+
+For creation, use a tool that doesn't need the row to exist:
+
+| Tool              | How it works                                                     | Section                                                       |
+| ----------------- | ---------------------------------------------------------------- | ------------------------------------------------------------- |
+| Unique constraint | The database rejects the second `INSERT` of the same `order_id`. | [5.2](#52-solution-1-database-unique-constraint-insert-first) |
+| Advisory lock     | Lock a number derived from the `orderId`, before the row exists. | [5.6.2](#562-advisory-locks-postgresql)                       |
+
+> **MySQL gap locks** lock the *empty space* in an index where a row would go.  
+> They can block the second insert, but they cause deadlocks and only exist in MySQL ([section 3](#3-why-the-obvious-fixes-fail)).
+
+**Summary:** a row lock is a database-level "wait your turn" on one specific row.  
+It makes read-decide-write safe for rows that **already exist** (status changes, lease takeover).  
+It can't stop duplicate **creation**, because a row that doesn't exist yet can't be locked.
 
 ---
