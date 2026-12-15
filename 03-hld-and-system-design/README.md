@@ -110,58 +110,58 @@ Choosing the datastore is the single highest-leverage decision in most designs.
 
 ### C1. Relational databases
 
-- [ ] C1.1 ACID; transaction isolation levels (read uncommitted to serializable); anomalies (dirty read, non-repeatable read, phantom, write skew, lost update)
-- [ ] C1.2 MVCC, locking, deadlocks, optimistic vs pessimistic concurrency
-- [ ] C1.3 Indexes: B-tree, hash, composite, covering, partial; when indexes hurt writes
-- [ ] C1.4 Normalization vs denormalization
-- [ ] C1.5 Query planning basics, N+1, connection pooling
-- [ ] C1.6 SQL tuning; read replicas; federation (functional partitioning)
+- [x] C1.1 ACID; transaction isolation levels (read uncommitted to serializable); anomalies (dirty read, non-repeatable read, phantom, write skew, lost update)
+- [x] C1.2 MVCC, locking, deadlocks, optimistic vs pessimistic concurrency
+- [x] C1.3 Indexes: B-tree, hash, composite, covering, partial; when indexes hurt writes
+- [x] C1.4 Normalization vs denormalization
+- [x] C1.5 Query planning basics, N+1, connection pooling
+- [x] C1.6 SQL tuning; read replicas; federation (functional partitioning)
 
 ### C2. NoSQL families
 
-- [ ] C2.1 Key-value (Redis, DynamoDB, Riak)
-- [ ] C2.2 Wide-column (Cassandra, HBase, Bigtable, ScyllaDB)
-- [ ] C2.3 Document (MongoDB, Couchbase)
-- [ ] C2.4 Graph (Neo4j, Neptune); when relationships dominate
-- [ ] C2.5 Time-series (InfluxDB, TimescaleDB, Prometheus TSDB)
-- [ ] C2.6 Search engines (Elasticsearch, OpenSearch, Solr): inverted index, relevance
-- [ ] C2.7 Vector databases (pgvector, Milvus, Pinecone): ANN indexes (HNSW, IVF)
-- [ ] C2.8 NewSQL (Spanner, CockroachDB, TiDB, YugabyteDB)
-- [ ] C2.9 SQL vs NoSQL decision matrix by access pattern, consistency need, scale
+- [x] C2.1 Key-value (Redis, DynamoDB, Riak)
+- [x] C2.2 Wide-column (Cassandra, HBase, Bigtable, ScyllaDB)
+- [x] C2.3 Document (MongoDB, Couchbase)
+- [x] C2.4 Graph (Neo4j, Neptune); when relationships dominate
+- [x] C2.5 Time-series (InfluxDB, TimescaleDB, Prometheus TSDB)
+- [x] C2.6 Search engines (Elasticsearch, OpenSearch, Solr): inverted index, relevance
+- [x] C2.7 Vector databases (pgvector, Milvus, Pinecone): ANN indexes (HNSW, IVF)
+- [x] C2.8 NewSQL (Spanner, CockroachDB, TiDB, YugabyteDB)
+- [x] C2.9 SQL vs NoSQL decision matrix by access pattern, consistency need, scale
 
 ### C3. Storage engine internals
 
-- [ ] C3.1 B-tree vs LSM tree; write amplification, read amplification, space amplification
-- [ ] C3.2 Write-ahead log, memtable, SSTable, compaction strategies
-- [ ] C3.3 Bloom filters; row vs columnar storage
-- [ ] C3.4 Object storage (S3 model): blobs, multipart upload, presigned URLs, storage classes
-- [ ] C3.5 Block vs file vs object storage; distributed file systems (HDFS, GFS)
+- [x] C3.1 B-tree vs LSM tree; write amplification, read amplification, space amplification
+- [x] C3.2 Write-ahead log, memtable, SSTable, compaction strategies
+- [x] C3.3 Bloom filters; row vs columnar storage
+- [x] C3.4 Object storage (S3 model): blobs, multipart upload, presigned URLs, storage classes
+- [x] C3.5 Block vs file vs object storage; distributed file systems (HDFS, GFS)
 
 ### C4. Replication
 
-- [ ] C4.1 Single-leader, multi-leader, leaderless
-- [ ] C4.2 Synchronous vs asynchronous vs semi-synchronous
-- [ ] C4.3 Replication lag; read-your-writes, monotonic reads, consistent prefix
-- [ ] C4.4 Conflict resolution: last-write-wins, version vectors, CRDTs
-- [ ] C4.5 Quorums: N, W, R; sloppy quorum, hinted handoff, read repair, anti-entropy with Merkle trees
-- [ ] C4.6 Failover: leader election, split brain, fencing
+- [x] C4.1 Single-leader, multi-leader, leaderless
+- [x] C4.2 Synchronous vs asynchronous vs semi-synchronous
+- [x] C4.3 Replication lag; read-your-writes, monotonic reads, consistent prefix
+- [x] C4.4 Conflict resolution: last-write-wins, version vectors, CRDTs
+- [x] C4.5 Quorums: N, W, R; sloppy quorum, hinted handoff, read repair, anti-entropy with Merkle trees
+- [x] C4.6 Failover: leader election, split brain, fencing
 
 ### C5. Partitioning and sharding
 
-- [ ] C5.1 Range vs hash partitioning; directory-based partitioning
-- [ ] C5.2 Consistent hashing, virtual nodes, rendezvous hashing
-- [ ] C5.3 Choosing a shard key; hot partitions and celebrity problem; key salting
-- [ ] C5.4 Secondary indexes: local vs global
-- [ ] C5.5 Rebalancing and resharding without downtime
-- [ ] C5.6 Cross-shard queries and transactions
+- [x] C5.1 Range vs hash partitioning; directory-based partitioning
+- [x] C5.2 Consistent hashing, virtual nodes, rendezvous hashing
+- [x] C5.3 Choosing a shard key; hot partitions and celebrity problem; key salting
+- [x] C5.4 Secondary indexes: local vs global
+- [x] C5.5 Rebalancing and resharding without downtime
+- [x] C5.6 Cross-shard queries and transactions
 
 ### C6. Data modeling for scale
 
-- [ ] C6.1 Modeling for query patterns (Cassandra/DynamoDB single-table design)
-- [ ] C6.2 Fan-out on write vs fan-out on read
-- [ ] C6.3 Counters, leaderboards, timelines, graphs at scale
-- [ ] C6.4 Soft deletes, TTLs, archival, data retention
-- [ ] C6.5 Multi-tenancy models: shared schema, schema per tenant, database per tenant
+- [x] C6.1 Modeling for query patterns (Cassandra/DynamoDB single-table design)
+- [x] C6.2 Fan-out on write vs fan-out on read
+- [x] C6.3 Counters, leaderboards, timelines, graphs at scale
+- [x] C6.4 Soft deletes, TTLs, archival, data retention
+- [x] C6.5 Multi-tenancy models: shared schema, schema per tenant, database per tenant
 
 ---
 
