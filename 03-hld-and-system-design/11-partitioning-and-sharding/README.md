@@ -11,12 +11,6 @@
 
 # C5. Partitioning and Sharding
 
-> Section 03, Part C5 of `cis-theta`. Covers HLD plan items C5.01 to C5.06. Builds on [C4. Replication](c4-replication.md).
->
-> Goal: split a dataset across machines so that load spreads evenly, the important queries touch one partition, and the cluster can grow without downtime.
-
----
-
 ## Contents
 
 - [00. Terms used throughout](#00-terms-used-throughout)

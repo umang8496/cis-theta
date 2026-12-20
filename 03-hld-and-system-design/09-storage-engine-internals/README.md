@@ -11,12 +11,6 @@
 
 # C3. Storage Engine Internals
 
-> Section 03, Part C3 of `cis-theta`. Covers HLD plan items C3.01 to C3.05. Builds on [C1. Relational Databases](c1-relational-databases.md) and [C2. NoSQL Families](c2-nosql-families.md).
->
-> Goal: explain why a database is fast at some operations and slow at others by looking at how it lays bytes on disk, and pick the right storage layer (engine, block, file, object) for a workload.
-
----
-
 ## Contents
 
 - [00. Terms used throughout](#00-terms-used-throughout)

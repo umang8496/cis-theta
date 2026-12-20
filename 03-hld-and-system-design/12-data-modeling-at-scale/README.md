@@ -11,12 +11,6 @@
 
 # C6. Data Modeling for Scale
 
-> Section 03, Part C6 of `cis-theta`. Covers HLD plan items C6.01 to C6.05. Builds on [C2. NoSQL Families](c2-nosql-families.md) and [C5. Partitioning and Sharding](c5-partitioning-and-sharding.md).
->
-> Goal: turn a list of access patterns into tables and keys that serve each one from a single partition, and know the standard models for feeds, counters, leaderboards, graphs, deletion and tenants.
-
----
-
 ## Contents
 
 - [00. Terms used throughout](#00-terms-used-throughout)

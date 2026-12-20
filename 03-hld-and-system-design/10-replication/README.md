@@ -11,12 +11,6 @@
 
 # C4. Replication
 
-> Section 03, Part C4 of `cis-theta`. Covers HLD plan items C4.01 to C4.06. Builds on [C1. Relational Databases](c1-relational-databases.md) and [C3. Storage Engine Internals](c3-storage-engine-internals.md).
->
-> Goal: pick a replication topology and mode from availability, durability and latency requirements, and state exactly which anomalies users will see and how failover can go wrong.
-
----
-
 ## Contents
 
 - [00. Terms used throughout](#00-terms-used-throughout)
