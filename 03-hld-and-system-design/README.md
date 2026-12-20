@@ -169,28 +169,28 @@ Choosing the datastore is the single highest-leverage decision in most designs.
 
 ### D1. Where to cache
 
-- [ ] D1.1 Client, browser, CDN, edge, API gateway, application, distributed cache, database buffer pool
-- [ ] D1.2 Local in-process cache vs distributed cache (Redis, Memcached)
+- [x] D1.1 Client, browser, CDN, edge, API gateway, application, distributed cache, database buffer pool
+- [x] D1.2 Local in-process cache vs distributed cache (Redis, Memcached)
 
 ### D2. Cache patterns and policies
 
-- [ ] D2.1 Cache-aside, read-through, write-through, write-behind (write-back), write-around, refresh-ahead
-- [ ] D2.2 Eviction: LRU, LFU, FIFO, TTL, ARC, W-TinyLFU
-- [ ] D2.3 Invalidation strategies; versioned keys; event-driven invalidation
+- [x] D2.1 Cache-aside, read-through, write-through, write-behind (write-back), write-around, refresh-ahead
+- [x] D2.2 Eviction: LRU, LFU, FIFO, TTL, ARC, W-TinyLFU
+- [x] D2.3 Invalidation strategies; versioned keys; event-driven invalidation
 
 ### D3. Cache failure modes
 
-- [ ] D3.1 Cache stampede (thundering herd): request coalescing, locks, probabilistic early expiry
-- [ ] D3.2 Cache penetration (missing keys): negative caching, bloom filters
-- [ ] D3.3 Cache avalanche (mass expiry): jittered TTLs
-- [ ] D3.4 Hot keys: replication, local caching, key splitting
-- [ ] D3.5 Consistency between cache and database; dual-write problem
+- [x] D3.1 Cache stampede (thundering herd): request coalescing, locks, probabilistic early expiry
+- [x] D3.2 Cache penetration (missing keys): negative caching, bloom filters
+- [x] D3.3 Cache avalanche (mass expiry): jittered TTLs
+- [x] D3.4 Hot keys: replication, local caching, key splitting
+- [x] D3.5 Consistency between cache and database; dual-write problem
 
 ### D4. Redis deep dive
 
-- [ ] D4.1 Data structures (strings, hashes, lists, sets, sorted sets, streams, HyperLogLog, bitmaps, geo)
-- [ ] D4.2 Persistence (RDB, AOF), replication, Sentinel, Cluster (hash slots)
-- [ ] D4.3 Redis as lock, rate limiter, queue, leaderboard, session store
+- [x] D4.1 Data structures (strings, hashes, lists, sets, sorted sets, streams, HyperLogLog, bitmaps, geo)
+- [x] D4.2 Persistence (RDB, AOF), replication, Sentinel, Cluster (hash slots)
+- [x] D4.3 Redis as lock, rate limiter, queue, leaderboard, session store
 
 ---
 
