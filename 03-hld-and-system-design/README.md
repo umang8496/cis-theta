@@ -198,43 +198,43 @@ Choosing the datastore is the single highest-leverage decision in most designs.
 
 ### E1. Impossibility results and models
 
-- [ ] E1.1 CAP theorem; what a partition actually means
-- [ ] E1.2 PACELC
-- [ ] E1.3 Fallacies of distributed computing
-- [ ] E1.4 FLP impossibility (awareness); system models (crash-stop, crash-recovery, Byzantine)
+- [x] E1.1 CAP theorem; what a partition actually means
+- [x] E1.2 PACELC
+- [x] E1.3 Fallacies of distributed computing
+- [x] E1.4 FLP impossibility (awareness); system models (crash-stop, crash-recovery, Byzantine)
 
 ### E2. Consistency models
 
-- [ ] E2.1 Strong (linearizability), sequential, causal, eventual, weak
-- [ ] E2.2 Session guarantees: read-your-writes, monotonic reads, monotonic writes, writes-follow-reads
-- [ ] E2.3 Serializability vs linearizability; strict serializability
+- [x] E2.1 Strong (linearizability), sequential, causal, eventual, weak
+- [x] E2.2 Session guarantees: read-your-writes, monotonic reads, monotonic writes, writes-follow-reads
+- [x] E2.3 Serializability vs linearizability; strict serializability
 
 ### E3. Time and ordering
 
-- [ ] E3.1 Physical clocks, clock skew, NTP
-- [ ] E3.2 Lamport clocks, vector clocks, hybrid logical clocks
-- [ ] E3.3 TrueTime (Spanner) and commit wait
+- [x] E3.1 Physical clocks, clock skew, NTP
+- [x] E3.2 Lamport clocks, vector clocks, hybrid logical clocks
+- [x] E3.3 TrueTime (Spanner) and commit wait
 
 ### E4. Consensus and coordination
 
-- [ ] E4.1 Paxos (basic idea), Raft (leader election, log replication, safety)
-- [ ] E4.2 ZAB (ZooKeeper); etcd; Chubby
-- [ ] E4.3 Leader election, leases, fencing tokens
-- [ ] E4.4 Distributed locks: Redis Redlock debate, ZooKeeper/etcd locks
-- [ ] E4.5 Gossip protocols, failure detectors (phi accrual), membership (SWIM)
+- [x] E4.1 Paxos (basic idea), Raft (leader election, log replication, safety)
+- [x] E4.2 ZAB (ZooKeeper); etcd; Chubby
+- [x] E4.3 Leader election, leases, fencing tokens
+- [x] E4.4 Distributed locks: Redis Redlock debate, ZooKeeper/etcd locks
+- [x] E4.5 Gossip protocols, failure detectors (phi accrual), membership (SWIM)
 
 ### E5. Distributed transactions
 
-- [ ] E5.1 Two-phase commit, three-phase commit, coordinator failure
-- [ ] E5.2 Sagas: orchestration vs choreography; compensating actions
-- [ ] E5.3 Transactional outbox, inbox pattern, change data capture
-- [ ] E5.4 Idempotency keys, deduplication, exactly-once vs at-least-once vs at-most-once
-- [ ] E5.5 TCC (try-confirm-cancel)
+- [x] E5.1 Two-phase commit, three-phase commit, coordinator failure
+- [x] E5.2 Sagas: orchestration vs choreography; compensating actions
+- [x] E5.3 Transactional outbox, inbox pattern, change data capture
+- [x] E5.4 Idempotency keys, deduplication, exactly-once vs at-least-once vs at-most-once
+- [x] E5.5 TCC (try-confirm-cancel)
 
 ### E6. Unique IDs and ordering at scale
 
-- [ ] E6.1 UUID v4 vs v7, ULID, Snowflake, database sequences, ticket servers
-- [ ] E6.2 Global ordering vs per-key ordering
+- [x] E6.1 UUID v4 vs v7, ULID, Snowflake, database sequences, ticket servers
+- [x] E6.2 Global ordering vs per-key ordering
 
 ---
 
